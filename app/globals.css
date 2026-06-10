@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --scroll-velocity: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  @apply bg-void font-body text-white antialiased;
+  overflow-x: hidden;
+}
+
+/* Hide the native cursor on precise pointers — the custom cursor takes over */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button,
+  [data-cursor] {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: rgba(61, 123, 255, 0.4);
+  color: #fff;
+}
+
+/* ----- Split text helpers ----- */
+.split-parent .split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.split-parent .split-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* ----- Hero animated gradient mesh ----- */
+.hero-mesh {
+  background:
+    radial-gradient(45% 55% at 18% 25%, rgba(61, 123, 255, 0.16) 0%, transparent 60%),
+    radial-gradient(40% 50% at 82% 70%, rgba(162, 77, 255, 0.16) 0%, transparent 60%),
+    radial-gradient(60% 60% at 50% 110%, rgba(61, 123, 255, 0.08) 0%, transparent 60%),
+    #000000;
+  background-size: 160% 160%;
+  animation: mesh-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* ----- Navbar glass state (toggled past the hero) ----- */
+.nav-scrolled .nav-shell {
+  background: rgba(5, 5, 10, 0.55);
+  border-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ----- Glassmorphism ----- */
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+/* ----- Animated film grain ----- */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(4) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, 2%); }
+}
+
+/* ----- Reduced motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body {
+    cursor: auto;
+  }
+}
